@@ -33,7 +33,7 @@ local specs = {
   },
 }
 
-require('nightfox').setup({ specs = specs })
+require('nightfox').setup({ specs = specs, options = { transparent = true } })
 vim.cmd.colorscheme('nordfox')
 
 -- Cursor color for visual, and bar cursor for terminal

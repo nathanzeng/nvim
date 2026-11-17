@@ -1,8 +1,8 @@
-vim.api.nvim_set_hl(0, 'StatusLine', { bg = '#2e3440', fg = '#2e3440' })
-vim.api.nvim_set_hl(0, 'StatusLineNC', { bg = '#2e3440', fg = '#2e3440' })
+vim.api.nvim_set_hl(0, 'StatusLine', { bg = 'none', fg = '#2e3440' })
+vim.api.nvim_set_hl(0, 'StatusLineNC', { bg = 'NONE' })
 vim.api.nvim_set_hl(0, 'statusline_branch', { fg = '#88C0D0', bg = '#4C566A' })
 vim.api.nvim_set_hl(0, 'statusline_branch_invert', { fg = '#4C566A', bg = '#2e3440' })
-vim.api.nvim_set_hl(0, 'inactive_statusline_branch', { fg = '#4C566A', bg = '#2e3440' })
+vim.api.nvim_set_hl(0, 'inactive_statusline_branch', { fg = '#4C566A', bg = 'none' })
 
 local head = vim.g.gitsigns_head or ''
 

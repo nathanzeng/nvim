@@ -20,7 +20,7 @@ local normalTheme = {
     end
   end,
   b = { fg = colors.nord7, bg = colors.nord1 },
-  c = { fg = colors.nord7, bg = colors.nord3 },
+  c = { fg = colors.nord7, bg = nil },
   z = { fg = colors.nord1, bg = colors.nord8, gui = 'bold' },
 }
 
