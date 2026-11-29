@@ -121,7 +121,6 @@ local function toggle_spell_check()
   end
 end
 
--- NOTE: I'm making this z for now so I remember z= for the suggestions, may want to remap
 vim.keymap.set('n', '<leader>z', toggle_spell_check, { desc = 'Toggle spell check' })
 -- Treate camel cased as separate words
 vim.o.spelloptions = 'camel'
@@ -184,3 +183,12 @@ vim.keymap.set('x', '<', '<gv', { desc = 'Dedent visual selection' })
 
 -- Need to recursively map since matchit plugin extends % functionality
 vim.keymap.set({ 'n', 'x', 'o' }, 'M', '%', { remap = true, desc = '[M]atch it' })
+
+-- gh browse the current word under the cursor
+vim.keymap.set('n', '<leader>gx', function()
+  -- Current word under cursor
+  local word = vim.fn.expand('<cword>')
+
+  -- TODO: needs error handling?
+  vim.system({ 'gh', 'browse', word })
+end, { desc = 'gh browse the current word under the cursor' })
