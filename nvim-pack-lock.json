@@ -18,7 +18,7 @@
       "src": "https://github.com/dlyongemallo/diffview-plus.nvim"
     },
     "git-log.nvim": {
-      "rev": "eaea1b8abd88ada8312b02f2fc8272efc2202d25",
+      "rev": "ebc29f8e2e1db9c7f0d1dc28a772b88e32f80176",
       "src": "https://github.com/nathanzeng/git-log.nvim"
     },
     "gitsigns.nvim": {
