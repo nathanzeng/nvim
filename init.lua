@@ -7,11 +7,7 @@ vim.g.maplocalleader = ' '
 local hooks = function(ev)
   -- Use available |event-data|
   local name, kind = ev.data.spec.name, ev.data.kind
-  -- Run build script after plugin's code has changed
-  if name == 'telescope-fzf-native.nvim' and (kind == 'install' or kind == 'update') then
-    -- Append `:wait()` if you need synchronous execution
-    vim.system({ 'make' }, { cwd = ev.data.path })
-  elseif name == 'nvim-treesitter' and kind == 'update' then
+  if name == 'nvim-treesitter' and kind == 'update' then
     if not ev.data.active then
       vim.cmd.packadd('nvim-treesitter')
     end
