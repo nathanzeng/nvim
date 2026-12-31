@@ -49,7 +49,7 @@ vim.keymap.set(
   '<C-c>',
   '<Cmd>nohlsearch<Bar>diffupdate'
     .. '<Bar>call nvim_buf_clear_namespace(0, nvim_create_namespace("nvim.multicursor"), 0, -1)'
-    .. '<Bar>normal! <C-L><CR>',
+    .. '<Bar>normal! <C-L><C-c><CR>',
   { desc = ':help CTRL-L-default' }
 )
 
