@@ -213,6 +213,111 @@ api.nvim_create_autocmd('FileType', {
       end
     end, { desc = 'Copy or move into current dir', buf = 0 })
 
+    vim.keymap.set('x', 'd', function()
+      if api.nvim_get_mode().mode == 'V' then
+        local lines =
+          vim.fn.getregion(vim.fn.getpos('v'), vim.fn.getpos('.'), { type = vim.fn.mode() })
+
+        local text = '\n' .. table.concat(lines, '\n')
+
+        local confirm_msg = 'Delete: ' .. text
+        local confirm = vim.fn.confirm(confirm_msg, '&yes\n&no\n&cancel')
+
+        if confirm == 1 then
+          local delete_files = {}
+          for _, value in ipairs(lines) do
+            table.insert(delete_files, dir_name .. value)
+          end
+
+          local obj = vim
+            .system(vim.list_extend({ 'rm', '-r', '--' }, delete_files), { text = true })
+            :wait(TIMEOUT)
+          if obj.code ~= 0 then
+            error('System error: ' .. (obj.stderr or 'nil'))
+          end
+        end
+      end
+
+      -- Enter normal mode
+      vim.cmd.normal({ args = { vim.keycode('<Esc>') }, bang = true })
+      -- Refresh buffer
+      vim.cmd.normal({ args = { 'R' } })
+    end, { desc = 'Visual block action', buf = 0 })
+
+    vim.keymap.set('x', 'm', function()
+      if api.nvim_get_mode().mode == 'V' then
+        local lines =
+          vim.fn.getregion(vim.fn.getpos('v'), vim.fn.getpos('.'), { type = vim.fn.mode() })
+
+        vim.ui.input({ prompt = 'Move to: ' }, function(input)
+          if input == nil then
+            return
+          end
+
+          local mv_args = {}
+          -- Take the visually selected lines and append the dir name to them
+          for _, value in ipairs(lines) do
+            table.insert(mv_args, dir_name .. value)
+          end
+          -- The destination will be the last argument
+          table.insert(mv_args, input)
+
+          local obj = vim.system(vim.list_extend({ 'mv' }, mv_args), { text = true }):wait(TIMEOUT)
+          if obj.code ~= 0 then
+            error('System error: ' .. (obj.stderr or 'nil'))
+          end
+
+          -- Enter normal mode
+          vim.cmd.normal({ args = { vim.keycode('<Esc>') }, bang = true })
+          -- Refresh buffer
+          vim.cmd.normal({ args = { 'R' } })
+        end)
+      end
+
+      -- Enter normal mode
+      vim.cmd.normal({ args = { vim.keycode('<Esc>') }, bang = true })
+      -- Refresh buffer
+      vim.cmd.normal({ args = { 'R' } })
+    end, { desc = 'Visual block action', buf = 0 })
+
+    vim.keymap.set('x', 'c', function()
+      if api.nvim_get_mode().mode == 'V' then
+        local lines =
+          vim.fn.getregion(vim.fn.getpos('v'), vim.fn.getpos('.'), { type = vim.fn.mode() })
+
+        vim.ui.input({ prompt = 'Copy to: ' }, function(input)
+          if input == nil then
+            return
+          end
+
+          local cp_args = {}
+          -- Take the visually selected lines and append the dir name to them
+          for _, value in ipairs(lines) do
+            table.insert(cp_args, dir_name .. value)
+          end
+          -- The destination will be the last argument
+          table.insert(cp_args, input)
+
+          local obj = vim
+            .system(vim.list_extend({ 'cp', '-R', '--' }, cp_args), { text = true })
+            :wait(TIMEOUT)
+          if obj.code ~= 0 then
+            error('System error: ' .. (obj.stderr or 'nil'))
+          end
+
+          -- Enter normal mode
+          vim.cmd.normal({ args = { vim.keycode('<Esc>') }, bang = true })
+          -- Refresh buffer
+          vim.cmd.normal({ args = { 'R' } })
+        end)
+      end
+
+      -- Enter normal mode
+      vim.cmd.normal({ args = { vim.keycode('<Esc>') }, bang = true })
+      -- Refresh buffer
+      vim.cmd.normal({ args = { 'R' } })
+    end, { desc = 'Visual block action', buf = 0 })
+
     -- Open entry in external program
     vim.keymap.set('n', 'gx', function()
       local filename = dir_name .. api.nvim_get_current_line()
